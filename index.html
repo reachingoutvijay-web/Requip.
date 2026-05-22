@@ -1,0 +1,255 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{font-family:var(--font-sans);max-width:680px}
+
+.hero{border-radius:16px;overflow:hidden;margin-bottom:12px}
+.hero-top{background:#0F0E1A;padding:28px 28px 20px}
+.hero-bottom{background:#181728;padding:16px 28px 20px;border-top:1px solid rgba(255,255,255,.06)}
+.av-row{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.av{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#534AB7,#E84545);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:500;color:#fff;flex-shrink:0}
+.av-info{}
+.hname{font-size:22px;font-weight:500;color:#F0EFFF;line-height:1.2}
+.htitle{font-size:12px;color:#7B7A9E;margin-top:3px;letter-spacing:.04em}
+.hbio{font-size:13px;line-height:1.8;color:#ADADCC}
+.crow{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.citem{display:flex;align-items:center;gap:5px;font-size:12px;color:#6B6A8E}
+.citem i{font-size:14px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;padding-top:2px}
+.hp{font-size:11px;padding:4px 12px;border-radius:20px;font-weight:500}
+.hp-r{background:rgba(232,69,69,.15);color:#F08080;border:0.5px solid rgba(232,69,69,.3)}
+.hp-p{background:rgba(83,74,183,.2);color:#AFA9EC;border:0.5px solid rgba(83,74,183,.35)}
+.hp-t{background:rgba(29,158,117,.15);color:#5DCAA5;border:0.5px solid rgba(29,158,117,.3)}
+
+.sl{font-size:10px;font-weight:500;letter-spacing:.09em;color:var(--color-text-tertiary);text-transform:uppercase;margin:16px 0 8px 2px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sc{border-radius:12px;padding:14px 16px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.sc-n{font-size:28px;font-weight:500;line-height:1}
+.sc-l{font-size:11px;margin-top:5px;color:var(--color-text-secondary)}
+.sn-p{color:#534AB7}.sn-r{color:#E84545}.sn-t{color:#1D9E75}
+
+.ec{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:14px 16px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+.ec-dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.dot-r{background:#E84545}.dot-p{background:#534AB7}.dot-t{background:#1D9E75}
+.ec-right{}
+.ec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:2px}
+.ec-role{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.ec-date{font-size:11px;color:var(--color-text-tertiary);white-space:nowrap;margin-top:2px}
+.ec-co{font-size:12px;margin-bottom:8px;font-weight:500}
+.co-r{color:#E84545}.co-p{color:#534AB7}.co-t{color:#1D9E75}
+.ec-ul{list-style:none;padding:0}
+.ec-ul li{font-size:12px;color:var(--color-text-secondary);line-height:1.65;padding-left:12px;position:relative;margin-bottom:2px}
+.ec-ul li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--color-border-secondary)}
+
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.si{background:var(--color-background-secondary);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--color-text-secondary);display:flex;align-items:center;gap:8px;border:0.5px solid var(--color-border-tertiary)}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sd-r{background:#E84545}.sd-p{background:#534AB7}.sd-t{background:#1D9E75}
+
+.edu{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.edu-d{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.edu-s{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.edu-y{font-size:11px;color:var(--color-text-tertiary)}
+
+.div{height:0.5px;background:var(--color-border-tertiary);margin:20px 0}
+
+.mac{background:var(--color-background-secondary);border-radius:14px;border:0.5px solid var(--color-border-tertiary);overflow:hidden}
+.mac-chrome{background:#2B2B2B;padding:11px 14px;display:flex;align-items:center;gap:7px}
+.mac-chrome-title{font-size:12px;color:#888;margin:0 auto;letter-spacing:.01em}
+.d-r{width:12px;height:12px;border-radius:50%;background:#FF5F57;flex-shrink:0}
+.d-y{width:12px;height:12px;border-radius:50%;background:#FFBD2E;flex-shrink:0}
+.d-g{width:12px;height:12px;border-radius:50%;background:#28C840;flex-shrink:0}
+.mail-body-wrap{background:#fff;border-radius:0}
+.mail-tb{background:#F4F4F4;border-bottom:1px solid #E8E8E8;padding:9px 16px;display:flex;align-items:center;gap:10px}
+.sbtn{background:#0F0E1A;color:#fff;border:none;border-radius:7px;padding:7px 16px;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
+.sbtn i{font-size:13px}
+.tsep{width:0.5px;height:18px;background:#DDD;margin:0 4px}
+.tic{font-size:17px;color:#AAA}
+.mfs{padding:0 16px}
+.mf{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #F3F3F3;min-height:36px}
+.mfl{font-size:11px;color:#BBB;min-width:30px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.mfv{font-size:13px;color:#222;flex:1;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.mp{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:500}
+.mp-p{background:#EEEDFE;color:#3C3489}
+.mp-r{background:#FCEBEB;color:#A32D2D}
+.subj{padding:10px 0;border-bottom:1px solid #F3F3F3}
+.subj-v{font-size:15px;font-weight:500;color:#111}
+.mbody{padding:18px 16px 20px;font-size:13px;line-height:1.85;color:#333}
+.mbody p{margin-bottom:11px}
+.msig{margin-top:16px;border-top:1px solid #EEE;padding-top:12px}
+.msig-n{font-size:13px;font-weight:500;color:#0F0E1A}
+.msig-r{font-size:12px;color:#888;margin-top:2px}
+.msig-c{font-size:12px;color:#534AB7;margin-top:2px}
+</style>
+
+<div class="w">
+<h2 class="sr-only">Vijay Satya Prakash – portfolio and Mac email to Requip</h2>
+
+<div class="hero">
+  <div class="hero-top">
+    <div class="av-row">
+      <div class="av">VS</div>
+      <div class="av-info">
+        <div class="hname">Vijay Satya Prakash</div>
+        <div class="htitle">Chief of Staff &nbsp;·&nbsp; Founder's Office &nbsp;·&nbsp; Business Operations</div>
+      </div>
+    </div>
+    <div class="hbio">Founder's Office operator with 3+ years serving as the execution right hand to founders in fast-scaling startups. Built MIS systems, driven GTM pipelines, written SOPs, and kept cross-functional chaos moving with minimal oversight. Currently CoS at Collectedge. Previously co-founded Rentify, a recommerce marketplace.</div>
+    <div class="crow">
+      <span class="citem"><i class="ti ti-mail" aria-hidden="true"></i>reachingoutvijay@gmail.com</span>
+      <span class="citem"><i class="ti ti-phone" aria-hidden="true"></i>+91 9866778103</span>
+      <span class="citem"><i class="ti ti-map-pin" aria-hidden="true"></i>Bengaluru, India</span>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="pill-row">
+      <span class="hp hp-r"><i class="ti ti-circle-check" aria-hidden="true" style="font-size:11px;margin-right:3px"></i>Open to CoS roles</span>
+      <span class="hp hp-p">3+ yrs Founder's Office</span>
+      <span class="hp hp-t">0→1 Co-founder</span>
+      <span class="hp hp-p">Bengaluru · Immediate</span>
+    </div>
+  </div>
+</div>
+
+<div class="sl">At a glance</div>
+<div class="stats">
+  <div class="sc"><div class="sc-n sn-p">3+</div><div class="sc-l">Yrs Founder's Office</div></div>
+  <div class="sc"><div class="sc-n sn-r">4</div><div class="sc-l">Startups worked across</div></div>
+  <div class="sc"><div class="sc-n sn-t">0→1</div><div class="sc-l">Co-founded marketplace</div></div>
+</div>
+
+<div class="sl">Experience</div>
+
+<div class="ec">
+  <div class="ec-dot dot-r" style="margin-top:6px"></div>
+  <div class="ec-right">
+    <div class="ec-head"><span class="ec-role">Chief of Staff</span><span class="ec-date">Feb 2026 – Present</span></div>
+    <div class="ec-co co-r">Collectedge (Credfix) · Bengaluru</div>
+    <ul class="ec-ul">
+      <li>Primary execution partner to founders across growth, partnerships, and operations</li>
+      <li>End-to-end GTM pipeline — zero revenue opportunities fall through the cracks</li>
+      <li>Built real-time MIS systems and founder dashboards for faster data-backed decisions</li>
+      <li>Owns cross-functional meetings, action items, and follow-through company-wide</li>
+      <li>Proactively resolves bottlenecks and reduces escalations to the founding team</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="ec-dot dot-p" style="margin-top:6px"></div>
+  <div class="ec-right">
+    <div class="ec-head"><span class="ec-role">Program Coordinator</span><span class="ec-date">Mar 2025 – Mar 2026</span></div>
+    <div class="ec-co co-p">Melody Mocktail · Tampa, USA (Remote)</div>
+    <ul class="ec-ul">
+      <li>Managed distributed team execution — deliverables, timelines, client ops, zero gaps</li>
+      <li>Built live dashboards for leadership to monitor business health in real time</li>
+      <li>Streamlined cross-team workflows across operations, delivery, and growth functions</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="ec-dot dot-p" style="margin-top:6px"></div>
+  <div class="ec-right">
+    <div class="ec-head"><span class="ec-role">Founder's Office – Ops & Project Management</span><span class="ec-date">Aug 2023 – Mar 2025</span></div>
+    <div class="ec-co co-p">Nyeras Edu-Tech and Innovations Pvt. Ltd. · Bengaluru</div>
+    <ul class="ec-ul">
+      <li>Day-to-day business ops — HR, finance, vendors, and priority execution</li>
+      <li>Built SOPs and execution frameworks from scratch across all workstreams</li>
+      <li>Maintained reporting systems giving leadership full visibility at all times</li>
+      <li>Managed confidential initiatives, vendor relationships, and hiring workflows</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="ec-dot dot-t" style="margin-top:6px"></div>
+  <div class="ec-right">
+    <div class="ec-head"><span class="ec-role">Co-Founder</span><span class="ec-date">2021 – 2023</span></div>
+    <div class="ec-co co-t">Rentify (Recommerce Startup) · Bengaluru</div>
+    <ul class="ec-ul">
+      <li>Built and ran a consumer marketplace — supply ops, vendors, fulfillment, CX</li>
+      <li>First-hand 0→1 experience with limited resources and high stakes</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sl">Core skills</div>
+<div class="sg">
+  <div class="si"><span class="sdot sd-r"></span>GTM Execution & Revenue Pipeline</div>
+  <div class="si"><span class="sdot sd-p"></span>Cross-functional Program Mgmt</div>
+  <div class="si"><span class="sdot sd-r"></span>Investor MIS & Business Reviews</div>
+  <div class="si"><span class="sdot sd-p"></span>Founder's Office Operations</div>
+  <div class="si"><span class="sdot sd-t"></span>SOP Design & Process Building</div>
+  <div class="si"><span class="sdot sd-p"></span>Operational Dashboards & Reporting</div>
+  <div class="si"><span class="sdot sd-t"></span>Market Research & Analysis</div>
+  <div class="si"><span class="sdot sd-r"></span>Stakeholder & Vendor Coordination</div>
+  <div class="si"><span class="sdot sd-p"></span>CRM & Business Tracking Systems</div>
+  <div class="si"><span class="sdot sd-t"></span>AI-Assisted Execution & Tooling</div>
+</div>
+
+<div class="sl">Education</div>
+<div class="edu">
+  <div>
+    <div class="edu-d">B.Tech – Computer Science & Data Science</div>
+    <div class="edu-s">GITAM University, Bengaluru</div>
+  </div>
+  <div class="edu-y">2021 – 2025</div>
+</div>
+
+<div class="div"></div>
+
+<div class="sl">Email · Nikunj Jagetiya, Founder – Requip</div>
+
+<div class="mac">
+  <div class="mac-chrome">
+    <div class="d-r"></div>
+    <div class="d-y"></div>
+    <div class="d-g"></div>
+    <span class="mac-chrome-title">New Message — Mail</span>
+  </div>
+  <div class="mail-body-wrap">
+    <div class="mail-tb">
+      <button class="sbtn"><i class="ti ti-send" aria-hidden="true"></i>Send</button>
+      <div class="tsep"></div>
+      <i class="ti ti-paperclip tic" aria-hidden="true"></i>
+      <i class="ti ti-photo tic" aria-hidden="true"></i>
+      <i class="ti ti-link tic" aria-hidden="true"></i>
+      <i class="ti ti-text-size tic" aria-hidden="true"></i>
+    </div>
+    <div class="mfs">
+      <div class="mf">
+        <span class="mfl">To</span>
+        <span class="mfv"><span class="mp mp-p">Nikunj Jagetiya &lt;nikunj@requip.in&gt;</span></span>
+      </div>
+      <div class="mf">
+        <span class="mfl">Cc</span>
+        <span class="mfv"><span class="mp mp-r">Manisha Kolla &lt;manisha.kolla@requip.in&gt;</span></span>
+      </div>
+      <div class="mf">
+        <span class="mfl">From</span>
+        <span class="mfv" style="color:#555">Vijay Satya Prakash &lt;reachingoutvijay@gmail.com&gt;</span>
+      </div>
+      <div class="mf subj">
+        <span class="mfl">Sub</span>
+        <span class="subj-v">Chief of Staff – Vijay Satya Prakash</span>
+      </div>
+    </div>
+    <div class="mbody">
+      <p>Hi Nikunj,</p>
+      <p>I saw the CoS opening at Requip — I want in.</p>
+      <p>I'm currently Chief of Staff at Collectedge (Credfix), managing GTM pipelines, building founder dashboards, running cross-functional ops, and keeping execution tight with minimal oversight. Before that, I did the same at Nyeras Edu-Tech through their scale-up phase. Earlier, I co-founded Rentify — a consumer recommerce marketplace — so I understand 0→1 from both sides of the table.</p>
+      <p>What drew me to Requip: you're replacing an opaque, broker-driven industrial machinery market with something transparent and inspection-backed. That's a hard problem worth solving — and exactly the kind of environment where a CoS makes a real difference.</p>
+      <p>I'm not looking for a title. I want to sit next to a founder, take things off their plate before they have to ask, and help build something that lasts.</p>
+      <p>Based in Bengaluru. Available whenever works for you.</p>
+      <div class="msig">
+        <div class="msig-n">Vijay Satya Prakash</div>
+        <div class="msig-r">Chief of Staff · Collectedge (Credfix)</div>
+        <div class="msig-c">reachingoutvijay@gmail.com · +91 9866778103</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
